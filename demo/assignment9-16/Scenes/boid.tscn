@@ -1,0 +1,45 @@
+[gd_scene load_steps=4 format=3 uid="uid://cfwexfm134trd"]
+
+[ext_resource type="Script" uid="uid://cxxcdsgv8ym7c" path="res://Scripts/Boid.cs" id="1_ejp8w"]
+[ext_resource type="Texture2D" uid="uid://cl5v2ddt7pnxa" path="res://Assets/microwave.png" id="2_hcdi3"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_hcdi3"]
+radius = 13.2402
+
+[node name="Boid" type="CharacterBody2D" groups=["boids"]]
+z_index = 1
+scale = Vector2(0.297445, 0.297445)
+collision_layer = 2
+collision_mask = 0
+script = ExtResource("1_ejp8w")
+MaxSpeed = 400.0
+SeparationWeight = 150.0
+AlignmentWeight = 10.0
+CohesionWeight = 10.0
+FollowWeight = 200.0
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+z_index = 3
+position = Vector2(3.8147e-06, 5.72205e-06)
+scale = Vector2(4, 4)
+texture = ExtResource("2_hcdi3")
+region_enabled = true
+region_rect = Rect2(0, 30.6524, 32.9506, 33.1107)
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="."]
+light_mask = 2
+visibility_layer = 2
+position = Vector2(4.8, 3.2)
+scale = Vector2(1.04688, 0.96875)
+polygon = PackedVector2Array(-65.7194, -69.3677, -64, 64, 56.5493, 62.7613, 56.5493, -69.3677)
+
+[node name="DetectionArea" type="Area2D" parent="." groups=["boids"]]
+scale = Vector2(3.52894, 3.50283)
+collision_layer = 3
+collision_mask = 3
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DetectionArea"]
+scale = Vector2(3.5001, 3.57691)
+shape = SubResource("CircleShape2D_hcdi3")
+
+[connection signal="area_entered" from="DetectionArea" to="." method="_on_area_2d_area_entered"]
