@@ -1,0 +1,13 @@
+[gd_scene load_steps=3 format=3 uid="uid://d1a1an611jjvv"]
+
+[ext_resource type="Script" uid="uid://cbne1gyj8f2kd" path="res://scripts/Checkpoint.cs" id="1_yyywg"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xam77"]
+size = Vector2(261, 171)
+
+[node name="checkpoint" type="Area2D"]
+script = ExtResource("1_yyywg")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(120.5, 75.5)
+shape = SubResource("RectangleShape2D_xam77")

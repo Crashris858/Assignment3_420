@@ -1,0 +1,10 @@
+[gd_scene load_steps=3 format=3 uid="uid://btlgqvvc03lp"]
+
+[ext_resource type="Script" uid="uid://5m6ehdyhord4" path="res://scripts/PonyTail.cs" id="1_h3jaj"]
+[ext_resource type="PackedScene" uid="uid://cjbo1pgxolrxn" path="res://scenes/ponysegment.tscn" id="2_0xqmy"]
+
+[node name="PonyTail" type="Node2D"]
+script = ExtResource("1_h3jaj")
+ChainSegments = 6
+SegmentDistance = 1.0
+SegmentScene = ExtResource("2_0xqmy")
